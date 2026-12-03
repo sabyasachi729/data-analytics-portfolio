@@ -1,0 +1,7 @@
+# Generated outputs are ignored by each project's own .gitignore.
+# This file only covers things that apply to the whole portfolio.
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+data_full/

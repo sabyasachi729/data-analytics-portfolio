@@ -1,0 +1,18 @@
+# E-commerce Business Analysis — requirements
+#
+# Install with:
+#     pip install -r requirements.txt
+#
+# openpyxl is the only extra package. It is used by
+# run_queries.py to write the results as an Excel workbook
+# (outputs/ecommerce_results.xlsx). load_data.py uses only
+# the Python standard library (csv, sqlite3, pathlib),
+# which comes with Python itself.
+#
+# You also need:
+#   Python 3.11 or newer  (sqlite3 is built in)
+#   DB Browser for SQLite (optional, free) to open ecommerce.db
+#     https://sqlitebrowser.org/
+#     Do NOT open ecommerce.db in VS Code or Notepad — see README.
+
+openpyxl

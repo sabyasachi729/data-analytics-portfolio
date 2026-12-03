@@ -1,0 +1,59 @@
+// Power Query M code — Retail Sales Dashboard (Project 1)
+// How to use: Excel > Data > Get Data > From File > From Text/CSV >
+// pick data/raw_superstore.csv > Transform Data > Home > Advanced Editor >
+// delete what is there, paste this whole code, click Done, then Close & Load.
+// Result: 9,994 rows, 3 Jan 2015 - 30 Dec 2018.
+// Total Revenue $2,297,200.86 | Total Profit $286,397.02 | Margin 12.47%.
+
+let
+    Source = Csv.Document(
+        File.Contents("data/raw_superstore.csv"),
+        [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.None]
+    ),
+    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+    ChangedTypes = Table.TransformColumnTypes(
+        PromotedHeaders,
+        {
+            {"Row ID", Int64.Type},
+            {"Order ID", type text},
+            {"Order Date", type date},
+            {"Ship Date", type date},
+            {"Ship Mode", type text},
+            {"Customer ID", type text},
+            {"Customer Name", type text},
+            {"Segment", type text},
+            {"Country", type text},
+            {"City", type text},
+            {"State", type text},
+            {"Postal Code", type text},
+            {"Region", type text},
+            {"Product ID", type text},
+            {"Category", type text},
+            {"Sub-Category", type text},
+            {"Product Name", type text},
+            {"Sales", type number},
+            {"Quantity", Int64.Type},
+            {"Discount", type number},
+            {"Profit", type number}
+        }
+    ),
+    // Remove the 806 junk rows pasted under the sales table
+    // (Person / Region rows and Returned / Yes rows with no Order Date).
+    RemovedBlankOrders = Table.SelectRows(
+        ChangedTypes,
+        each [Order Date] <> null and [Sales] <> null and [Order ID] <> null
+    ),
+    RemovedDuplicates = Table.Distinct(RemovedBlankOrders),
+    // Helper columns for the dashboard
+    AddedYear = Table.AddColumn(RemovedDuplicates, "Year", each Date.Year([Order Date]), Int64.Type),
+    AddedMonth = Table.AddColumn(AddedYear, "Month", each Date.Month([Order Date]), Int64.Type),
+    AddedMonthName = Table.AddColumn(AddedMonth, "Month Name", each Date.ToText([Order Date], "MMMM"), type text),
+    AddedYearMonth = Table.AddColumn(AddedMonthName, "Year-Month", each Date.ToText([Order Date], "yyyy-MM"), type text),
+    AddedProfitMargin = Table.AddColumn(
+        AddedYearMonth,
+        "Profit Margin",
+        each if [Sales] = 0 then null else [Profit] / [Sales],
+        type number
+    )
+in
+    AddedProfitMargin

@@ -1,0 +1,10 @@
+# Generated outputs — these do NOT ship with the project.
+# They appear only after you run the 3 commands in the README:
+#   python clean_data.py
+#   python build_workbook.py
+#   python build_dashboard.py
+data/cleaned_sales.xlsx
+Retail_Sales_Dashboard.xlsx
+dashboard/
+outputs/
+__pycache__/

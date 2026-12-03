@@ -1,0 +1,6 @@
+# Retail Sales Dashboard (Project 1) - Python packages
+# Install on Windows with:  pip install -r requirements.txt
+pandas>=2.0
+openpyxl>=3.1
+plotly>=5.15
+matplotlib>=3.6

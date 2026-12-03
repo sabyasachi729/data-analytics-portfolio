@@ -1,0 +1,11 @@
+# Generated files — these are NOT committed to GitHub.
+# They only appear after you run the project:
+#   python load_data.py      -> creates ecommerce.db
+#   python run_queries.py    -> creates outputs/ecommerce_results.xlsx
+#                               and outputs/results_summary.md
+# The sampled data/ folder (11 MB) IS committed to GitHub, so the
+# project runs straight after cloning.
+ecommerce.db
+outputs/
+data_full/
+__pycache__/

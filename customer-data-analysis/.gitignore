@@ -1,0 +1,7 @@
+# Generated outputs — created only when you run the code.
+# Do not commit them; they are rebuilt by running
+# python customer_analysis.py (or the notebook).
+outputs/*
+!outputs/.gitkeep
+__pycache__/
+.ipynb_checkpoints/
